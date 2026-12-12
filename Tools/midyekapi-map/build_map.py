@@ -199,11 +199,13 @@ lines.append((LineString([(560, 1222), (1840, 1222)]), 20))
 # landing-camp knot (first camp, crooked, old) on the east bank near the mouth
 knot_area = Polygon(catmull([(1236, 1090), (1330, 1060), (1420, 1090), (1440, 1170), (1380, 1215), (1250, 1212)], n=6, closed=True))
 knot_lanes = []
+knot_lines = []
 for i in range(9):
     a = (rnd.uniform(1240, 1430), rnd.uniform(1070, 1210))
     b = (a[0] + rnd.uniform(-70, 70), a[1] + rnd.uniform(-50, 50))
     m = ((a[0] + b[0]) / 2 + rnd.uniform(-20, 20), (a[1] + b[1]) / 2 + rnd.uniform(-20, 20))
-    knot_lanes.append(LineString(catmull([a, m, b], n=6)).buffer(4))
+    knot_lines.append(LineString(catmull([a, m, b], n=6)))
+    knot_lanes.append(knot_lines[-1].buffer(4))
 knot_streets = unary_union(knot_lanes).intersection(knot_area)
 
 streets = unary_union([l.buffer(w / 2, cap_style=2) for l, w in lines if not l.is_empty])
