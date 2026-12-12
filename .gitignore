@@ -1,0 +1,9 @@
+# Third-party tools live in E:\Cartographer\Tools but are not part of this repo
+Tools/*
+!Tools/midyekapi-map/
+# Reference books (copyrighted PDFs) stay local only
+References/
+*.pdf
+# Downloads and scratch
+*.zip
+__pycache__/
