@@ -104,6 +104,33 @@ An editable, geographically consistent map of Midyekapı and its surrounding cou
 
   Draft 2's Pantheon is not drawn, because its placement is OPEN in the brief.
 
+## Watabou-look map (2026-12-12, Claude)
+- **Why:** the owner found the Magna Urbis render "lifeless" with streets that "look like modern cities", and asked for the look of their old Watabou map. Owner's decision: keep the brief's planned grid (LOCKED, Handout 2) but make it old and crowded.
+- **What:** our own renderer, `Tools/midyekapi-map/render_watabou.py`. It contains no Watabou code: the look was matched by eye and by sampling the old map's colours. It reuses the canon geometry from `build_map.py`. Outputs are in `Settlements/Midyekapı/Harita/`:
+  - `midyekapi-watabou-oyuncu.svg/.png`: player version.
+  - `midyekapi-watabou-gm.svg/.png`: GM version.
+  - `midyekapi-watabou-sehir-oyuncu.png`: close-up of the walled town and harbour.
+  - The full maps are 2 px per metre (4800 × 3400). The close-up is 2.5 px per metre.
+  - The SVGs have Inkscape layers 01–14. Old district names are on a hidden placeholder layer. The GM layer is hidden in the player file.
+  - The map v1 files are untouched.
+- **How the town is filled:**
+  - Every block is lined with street-front rows of attached white houses with hipped-look roofs. Yards with tree ferns and a few big compounds sit inside the blocks.
+  - West (showroom): bigger courtyard houses, some with wind towers.
+  - East (working): narrow row houses, barrel-vaulted workshops and the vaulted Boru halls.
+  - The landing camp is crooked and packed.
+  - The blocks by the rock are surveyed plots with only a few new houses.
+  - In the older south, streets keep the grid but bend a little. The north stays ruler-straight.
+- **Numbers:** about 1,850 houses inside the walls (about 2,300 roof pieces), and about 790 dugouts outside. The brief's EXTRAP figure is "fewer than ~1,000 roofs". The map is denser than that so it reads like the Watabou map. The density dial is `built_prob()` in the script.
+- **Styling, not canon:**
+  - boats moored on the river, and two river walkers drawn as bugs
+  - two beast ribcages on the killing ground
+  - pools in the mansion gardens
+  - grove positions and how the fields are subdivided
+  - "Gösteriş Yakası" and "İşçi Yakası": descriptive bank labels carried over from map v1, not district names
+- **Roofs:** drawn hipped, like the Watabou map. The brief's flat and barrel roofs are EXTRAP: barrel vaults are used for workshops and the Boru halls. Flat roofs everywhere would need a roof-style switch in the script.
+- **Fonts:** Alegreya (SIL Open Font License) is in `Tools/midyekapi-map/fonts/`. Install it to see the SVGs exactly like the PNGs. Without it, they fall back to Palatino Linotype.
+- **Rebuild:** `python3 render_watabou.py --png --out <folder>`. It needs shapely, numpy and cairosvg. The output is deterministic (fixed seed).
+
 ## Open questions for owner
 - Is the WhatsApp image the canon reference geometry? Is there a written spec somewhere else?
 - Should Claude drive the Magna Urbis app on your PC (computer use) or will you do the hand-editing while Claude guides?
@@ -112,3 +139,4 @@ An editable, geographically consistent map of Midyekapı and its surrounding cou
 - 2026-12-12 Claude: inventoried folder, read Magna Urbis import/editing docs, extracted Midyekapı burg data, created this file.
 - 2026-12-12 Claude: brief saved as canon spec; map draft v1 drawn (player + GM SVG/PNG in Settlements/Midyekapı/Harita); initial commit 0988714 pushed to github.com/daasaas/Cartographer (main). Repo mirrors this folder minus Tools/ third-party code and References/ PDFs.
 - 2026-12-12 Claude: Magna Urbis project built through Magna Urbis's own OSM importer with no upstream changes. Walls, chains and killing ground added as a native enclosure. Opened and reviewed in desktop 0.3.17 on the owner's PC (2D and 3D). 4,096 px PNG exported to Downloads. Scripts in Tools/midyekapi-map.
+- 2026-12-12 Claude: owner rejected the Magna Urbis look and asked for their old Watabou map's look. Drew it with our own renderer (render_watabou.py): player, GM and a town close-up in Settlements/Midyekapı/Harita. Grid kept, old and crowded, per the owner's choice.
